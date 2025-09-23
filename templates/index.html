@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RankMind - AI Model Comparison</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="absolute inset-0 -z-10 h-full w-full bg-white" style="position: fixed; inset: 0; z-index: -10; height: 100vh; width: 100vw; background: radial-gradient(125% 125% at 50% 10%, #fff 40%, #63e 100%);"></div>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                 <img src="/static/images/new_rank_logo.jpg" alt="RankMind Logo" style="height: 36px; width: 36px; object-fit: contain; border-radius: 50%; margin-right: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.12); display: block; margin-left: auto; margin-right: auto; background: #fff;">
+                <span style="font-size: 1.35rem; font-weight: 600; letter-spacing: 1px; font-family: 'Segoe UI', sans-serif; background: linear-gradient(90deg, #63e 0%, #ff6b6b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-fill-color: transparent;">RankMind</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active" data-page="home">All Models</a>
+                <a href="#deep-search" class="nav-link" data-page="deep-search">Deep Search</a>
+                <a href="#logical" class="nav-link" data-page="logical">Logical Reasoning</a>
+                <a href="#verbal" class="nav-link" data-page="verbal">Verbal Excellence</a>
+                <a href="#math" class="nav-link" data-page="math">Mathematics</a>
+                <a href="#think" class="nav-link" data-page="think">Deep Think</a>
+                <a href="#model-choose" class="nav-link" data-page="model-choose">Model Choose</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page - All Models -->
+        <div id="home" class="page active">
+            <div class="hero-section" style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+                <div class="rankmind-logo" style="display: flex; align-items: center; justify-content: center; margin-bottom: 20px; width: 100%; max-width: 900px;">
+                    <img src="/static/images/new_rank_logo.jpg" alt="RankMind Logo" style="height: 34px; width: 34px; object-fit: contain; border-radius: 50%; margin-right: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); background: #fff;">
+                    <span style="font-size: 1.7rem; font-weight: bold; letter-spacing: 1.5px; font-family: 'Segoe UI', sans-serif; background: linear-gradient(90deg, #63e 0%, #ff6b6b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-fill-color: transparent;">RankMind</span>
+                </div>
+                <div class="hero-content" style="width: 100%; max-width: 900px; display: flex; flex-direction: column; align-items: center;">
+                    <h1 style="text-align: center; margin-bottom: 0.7rem; color: #2563eb; font-size: 2rem; font-weight: 600; width: 100%;">Compare Top AI Models</h1>
+                    <div style="display: flex; justify-content: center; align-items: center; margin-bottom: 1.2rem; width: 100%; max-width: 420px;">
+                        <span style="background: linear-gradient(90deg, #63e 0%, #ff6b6b 100%); color: white; font-size: 1.25rem; font-weight: 500; padding: 0.35rem 1.2rem; border-radius: 1.2rem; box-shadow: 0 2px 8px rgba(99,51,238,0.10); letter-spacing: 1px; white-space: nowrap; text-align: center;">Get instant responses from multiple LLMs side by side</span>
+                    </div>
+                    <div class="search-container" style="display: flex; justify-content: center; width: 100%;">
+                        <div class="search-box" style="width: 100%; max-width: 900px; margin-left: auto; margin-right: auto; display: flex; justify-content: center;">
+                            <input type="text" id="main-prompt" placeholder="Ask anything... (e.g., Explain quantum computing in simple terms)" style="width: 100%; max-width: 1000px; border-radius: 30px; border: 2px solid #ccc; font-size: 1.25rem; padding: 1.2rem 2rem; box-sizing: border-box;">
+                            <button id="ask-btn" class="ask-button" style="background: #2563eb; color: white; border: none; border-radius: 30px; font-size: 1rem; font-weight: 500; padding: 0.6rem 1.2rem; margin-left: 1rem; box-shadow: 0 1px 4px rgba(99,51,238,0.08); letter-spacing: 1px;">
+                                <i class="fas fa-paper-plane"></i> Ask All Models
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Models Grid -->
+            <div class="models-grid" id="models-container">
+                <!-- Models will be populated here -->
+            </div>
+        </div>
+
+        <!-- Model Choose Page -->
+        <div id="model-choose" class="page">
+            <div class="specialized-header">
+                <h2>Choose Your Model</h2>
+                <p>Select an LLM and get a custom response</p>
+            </div>
+                        <div class="specialized-search">
+                <form class="modern-search-bar" style="background: var(--bg-light); border-radius: 2rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); padding: 1.2rem 2rem; max-width: 540px; margin: 0 auto 2rem; display: flex; align-items: center; gap: 0;">
+                    <div style="position: relative; flex: 1 1 0%; display: flex; align-items: center; min-width: 500px; max-width: 1100px;">
+                        <select id="model-select" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); padding: 0.3rem 1.2rem 0.3rem 1.2rem; border-radius: 1rem; border: 2px solid var(--border-color); background: white; font-size: 0.95rem; font-weight: 500; color: var(--primary-color); cursor: pointer; height: 32px; min-width: 90px; max-width: 110px; z-index: 2;">
+                            <option value="nvidia">NVIDIA</option>
+                            <option value="gemini_flash">Gemini Flash</option>
+                            <option value="deepseek">DeepSeek</option>
+                            <option value="gpt4">GPT-4</option>
+                        </select>
+                        <input type="text" id="model-choose-prompt" placeholder="Ask your question..." style="width: 100%; min-width: 500px; max-width: 1100px; padding: 1.2rem 2rem 1.2rem 120px; border-radius: 1.5rem; border: 2px solid var(--border-color); font-size: 1.25rem; box-shadow: 0 1px 6px rgba(0,0,0,0.04);">
+                    </div>
+                    <button id="model-choose-btn" class="ask-button" style="border-radius: 1.5rem; font-size: 1.1rem; padding: 0.9rem 1.6rem; margin-left: 1rem;">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+            <div class="response-container">
+                <div class="response-card single">
+                    <div class="response-header">
+                        <div class="model-info">
+                            <div class="model-logo" id="model-choose-logo" style="width: 60px; height: 60px; margin-right: 16px;"></div>
+                            <span class="model-name" id="model-choose-name">NVIDIA</span>
+                        </div>
+                    </div>
+                    <div class="response-content" id="model-choose-response">
+                        <div class="placeholder-text">
+                            <i class="fas fa-robot"></i>
+                            <p>Your model response will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deep Search Page - DeepSeek Only -->
+        <div id="deep-search" class="page">
+            <div class="specialized-header">
+                <div class="model-logo large">
+                    <img src="https://img.icons8.com/ios11/512/deepseek.png" alt="DeepSeek">
+                </div>
+                <h2>Deep Search & Analysis</h2>
+                <p>DeepSeek provides comprehensive, in-depth analysis with extensive details</p>
+            </div>
+            
+            <div class="specialized-search">
+                <div class="search-box">
+                    <input type="text" id="deepsearch-prompt" placeholder="Ask for deep analysis... (e.g., Comprehensive analysis of climate change impacts)">
+                    <button onclick="getSpecializedResponse('deep_search')" class="ask-button">
+                        <i class="fas fa-search-depth"></i> Deep Analyze
+                    </button>
+                </div>
+            </div>
+            
+            <div class="response-container">
+                <div class="response-card single">
+                    <div class="response-header">
+                        <div class="model-info">
+                            <div class="model-logo">
+                                <img src="https://img.icons8.com/ios11/512/deepseek.png" alt="DeepSeek">
+                            </div>
+                            <span class="model-name">DeepSeek</span>
+                        </div>
+                    </div>
+                    <div class="response-content" id="deepsearch-response">
+                        <div class="placeholder-text">
+                            <i class="fas fa-search-depth"></i>
+                            <p>Your deep analysis will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logical Reasoning Page - Gemini Flash Only -->
+        <div id="logical" class="page">
+            <div class="specialized-header">
+                <div class="model-logo large">
+                    <img src="https://logos-world.net/wp-content/uploads/2025/02/Google-Gemini-Logo.jpg" alt="Gemini">
+                </div>
+                <h2>Logical Reasoning</h2>
+                <p>Gemini Flash excels at step-by-step logical analysis and reasoning</p>
+            </div>
+            
+            <div class="specialized-search">
+                <div class="search-box">
+                    <input type="text" id="logical-prompt" placeholder="Ask a logical reasoning question... (e.g., Explain the reasoning behind this argument)">
+                    <button onclick="getSpecializedResponse('logical')" class="ask-button">
+                        <i class="fas fa-project-diagram"></i> Analyze Logic
+                    </button>
+                </div>
+            </div>
+            
+            <div class="response-container">
+                <div class="response-card single">
+                    <div class="response-header">
+                        <div class="model-info">
+                            <div class="model-logo">
+                                <img src="https://logos-world.net/wp-content/uploads/2025/02/Google-Gemini-Logo.jpg" alt="Gemini">
+                            </div>
+                            <span class="model-name">Gemini Flash</span>
+                        </div>
+                    </div>
+                    <div class="response-content" id="logical-response">
+                        <div class="placeholder-text">
+                            <i class="fas fa-project-diagram"></i>
+                            <p>Your logical analysis will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <!-- Verbal Excellence Page - GPT-4 Only -->
+        <div id="verbal" class="page">
+            <div class="specialized-header">
+                <div class="model-logo large">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/ChatGPT-Logo.png/1280px-ChatGPT-Logo.png" alt="GPT-4">
+                </div>
+                <h2>Verbal Excellence</h2>
+                <p>GPT-4 provides well-articulated, eloquent responses with strong language skills</p>
+            </div>
+            
+            <div class="specialized-search">
+                <div class="search-box">
+                    <input type="text" id="verbal-prompt" placeholder="Ask for eloquent explanation... (e.g., Explain this concept in an articulate manner)">
+                    <button onclick="getSpecializedResponse('verbal')" class="ask-button">
+                        <i class="fas fa-comment-alt"></i> Eloquent Response
+                    </button>
+                </div>
+            </div>
+            
+            <div class="response-container">
+                <div class="response-card single">
+                    <div class="response-header">
+                        <div class="model-info">
+                            <div class="model-logo">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/ChatGPT-Logo.png/1280px-ChatGPT-Logo.png" alt="GPT-4">
+                            </div>
+                            <span class="model-name">GPT-4</span>
+                        </div>
+                    </div>
+                    <div class="response-content" id="verbal-response">
+                        <div class="placeholder-text">
+                            <i class="fas fa-comment-alt"></i>
+                            <p>Your eloquent response will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mathematics Page - NVIDIA Only -->
+        <div id="math" class="page">
+            <div class="specialized-header">
+                <div class="model-logo large">
+                    <img src="https://download.logo.wine/logo/Nvidia/Nvidia-Logo.wine.png" alt="NVIDIA">
+                </div>
+                <h2>Mathematics</h2>
+                <p>NVIDIA excels at solving mathematical problems with clear steps and explanations</p>
+            </div>
+            
+            <div class="specialized-search">
+                <div class="search-box">
+                    <input type="text" id="math-prompt" placeholder="Enter a math problem... (e.g., Solve x² + 2x - 3 = 0 with steps)">
+                    <button onclick="getSpecializedResponse('math')" class="ask-button">
+                        <i class="fas fa-square-root-alt"></i> Solve Math
+                    </button>
+                </div>
+            </div>
+            
+            <div class="response-container">
+                <div class="response-card single">
+                    <div class="response-header">
+                        <div class="model-info">
+                            <div class="model-logo">
+                                <img src="https://download.logo.wine/logo/Nvidia/Nvidia-Logo.wine.png" alt="NVIDIA">
+                            </div>
+                            <span class="model-name">NVIDIA</span>
+                        </div>
+                    </div>
+                    <div class="response-content" id="math-response">
+                        <div class="placeholder-text">
+                            <i class="fas fa-square-root-alt"></i>
+                            <p>Your mathematical solution will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deep Think Page - Gemini Flash Only -->
+        <div id="think" class="page">
+            <div class="specialized-header">
+                <div class="model-logo large">
+                    <img src="https://logos-world.net/wp-content/uploads/2025/02/Google-Gemini-Logo.jpg" alt="Gemini">
+                </div>
+                <h2>Deep Thinking</h2>
+                <p>Gemini Flash engages in deep, philosophical thinking exploring multiple perspectives</p>
+            </div>
+            
+            <div class="specialized-search">
+                <div class="search-box">
+                    <input type="text" id="think-prompt" placeholder="Ask a philosophical question... (e.g., What is the meaning of consciousness?)">
+                    <button onclick="getSpecializedResponse('think')" class="ask-button">
+                        <i class="fas fa-brain"></i> Deep Think
+                    </button>
+                </div>
+            </div>
+            
+            <div class="response-container">
+                <div class="response-card single">
+                    <div class="response-header">
+                        <div class="model-info">
+                            <div class="model-logo">
+                                <img src="https://logos-world.net/wp-content/uploads/2025/02/Google-Gemini-Logo.jpg" alt="Gemini">
+                            </div>
+                            <span class="model-name">Gemini Flash</span>
+                        </div>
+                    </div>
+                    <div class="response-content" id="think-response">
+                        <div class="placeholder-text">
+                            <i class="fas fa-brain"></i>
+                            <p>Your philosophical discussion will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Processing your request...</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
