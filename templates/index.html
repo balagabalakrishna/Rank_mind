@@ -56,6 +56,15 @@
             <!-- Models Grid -->
             <div class="models-grid" id="models-container">
                 <!-- Models will be populated here -->
+                <style>
+                #models-container {
+                    overflow-x: auto;
+                    scrollbar-width: none; /* Firefox */
+                }
+                #models-container::-webkit-scrollbar {
+                    display: none; /* Chrome, Safari */
+                }
+                </style>
             </div>
         </div>
 
@@ -66,19 +75,19 @@
                 <p>Select an LLM and get a custom response</p>
             </div>
                         <div class="specialized-search">
-                <form class="modern-search-bar" style="background: var(--bg-light); border-radius: 2rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); padding: 1.2rem 2rem; max-width: 540px; margin: 0 auto 2rem; display: flex; align-items: center; gap: 0;">
-                    <div style="position: relative; flex: 1 1 0%; display: flex; align-items: center; min-width: 500px; max-width: 1100px;">
-                        <select id="model-select" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); padding: 0.3rem 1.2rem 0.3rem 1.2rem; border-radius: 1rem; border: 2px solid var(--border-color); background: white; font-size: 0.95rem; font-weight: 500; color: var(--primary-color); cursor: pointer; height: 32px; min-width: 90px; max-width: 110px; z-index: 2;">
+                <form class="modern-search-bar model-choose-bar">
+                    <div class="model-choose-bar-inner">
+                        <select id="model-select">
                             <option value="nvidia">NVIDIA</option>
                             <option value="gemini_flash">Gemini Flash</option>
                             <option value="deepseek">DeepSeek</option>
                             <option value="gpt4">GPT-4</option>
                         </select>
-                        <input type="text" id="model-choose-prompt" placeholder="Ask your question..." style="width: 100%; min-width: 500px; max-width: 1100px; padding: 1.2rem 2rem 1.2rem 120px; border-radius: 1.5rem; border: 2px solid var(--border-color); font-size: 1.25rem; box-shadow: 0 1px 6px rgba(0,0,0,0.04);">
+                        <input type="text" id="model-choose-prompt" placeholder="Ask your question...">
+                        <button id="model-choose-btn" class="ask-button" type="submit">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
                     </div>
-                    <button id="model-choose-btn" class="ask-button" style="border-radius: 1.5rem; font-size: 1.1rem; padding: 0.9rem 1.6rem; margin-left: 1rem;">
-                        <i class="fas fa-paper-plane"></i>
-                    </button>
                 </form>
             </div>
             <div class="response-container">
@@ -188,12 +197,12 @@
             </div>
             
             <div class="specialized-search">
-                <div class="search-box">
+                <form class="verbal-search-bar" onsubmit="getSpecializedResponse('verbal'); return false;">
                     <input type="text" id="verbal-prompt" placeholder="Ask for eloquent explanation... (e.g., Explain this concept in an articulate manner)">
-                    <button onclick="getSpecializedResponse('verbal')" class="ask-button">
-                        <i class="fas fa-comment-alt"></i> Eloquent Response
+                    <button class="ask-button verbal-btn" type="submit">
+                        <i class="fas fa-comment-alt"></i>
                     </button>
-                </div>
+                </form>
             </div>
             
             <div class="response-container">
@@ -304,5 +313,11 @@
     </div>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
+</main>
+
+    <!-- Footer -->
+        <footer style="width: 100%; text-align: center; padding: 1.2rem 0; color: #333; font-size: 1.08rem; font-family: 'Segoe UI', sans-serif; background: transparent; margin: 0; box-shadow: none;">
+            <span>Developed by Bala Krishna&copy; All rights reserved.</span>
+        </footer>
 </body>
 </html>

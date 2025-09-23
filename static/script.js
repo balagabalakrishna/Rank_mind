@@ -44,7 +44,7 @@ function initializeModelsGrid() {
     Object.keys(models).forEach(modelKey => {
         const model = models[modelKey];
         const card = document.createElement('div');
-        card.className = 'model-card';
+        card.className = 'model-card' + (modelKey === 'nvidia' ? ' nvidia' : '');
         card.innerHTML = `
             <div class="model-header">
                 <div class="model-logo">
